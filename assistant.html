@@ -1,0 +1,67 @@
+<!-- (نفس الكود تمامًا حتى نهاية </div> الخاصة بـ footer) -->
+
+<!-- ✅ استبيان رضا المستفيد -->
+<div class="container" style="background:#fff;border:1px solid #ccc;padding:20px;border-radius:10px;margin-top:40px;">
+  <h3 style="color:#006c35;text-align:center;">📝 استبيان رضا المستفيد</h3>
+  <form id="feedbackForm" onsubmit="submitSurvey(event)">
+    <label>١- ما مدى رضاك عن جودة الخدمة المقدمة؟</label><br>
+    <label><input type="radio" name="q1" value="غير راض تماماً"> غير راض تماماً</label><br>
+    <label><input type="radio" name="q1" value="غير راض"> غير راض</label><br>
+    <label><input type="radio" name="q1" value="محايد"> محايد</label><br>
+    <label><input type="radio" name="q1" value="راض"> راض</label><br>
+    <label><input type="radio" name="q1" value="راض جداً"> راض جداً</label><br><br>
+
+    <label>٢- ما مدى سرعة الحصول على الخدمة؟</label><br>
+    <label><input type="radio" name="q2" value="بطيئة جداً"> بطيئة جداً</label><br>
+    <label><input type="radio" name="q2" value="بطيئة"> بطيئة</label><br>
+    <label><input type="radio" name="q2" value="متوسطة"> متوسطة</label><br>
+    <label><input type="radio" name="q2" value="سريعة"> سريعة</label><br>
+    <label><input type="radio" name="q2" value="سريعة جداً"> سريعة جداً</label><br><br>
+
+    <label>٣- كيف تقيم وضوح الإجراءات المطلوبة منك؟</label><br>
+    <label><input type="radio" name="q3" value="غير واضحة إطلاقًا"> غير واضحة إطلاقًا</label><br>
+    <label><input type="radio" name="q3" value="غير واضحة"> غير واضحة</label><br>
+    <label><input type="radio" name="q3" value="محايد"> محايد</label><br>
+    <label><input type="radio" name="q3" value="واضحة"> واضحة</label><br>
+    <label><input type="radio" name="q3" value="واضحة جدًا"> واضحة جدًا</label><br><br>
+
+    <label>٤- ما مدى احترافية الموظف أثناء تقديم الخدمة؟</label><br>
+    <label><input type="radio" name="q4" value="سيئة جداً"> سيئة جداً</label><br>
+    <label><input type="radio" name="q4" value="سيئة"> سيئة</label><br>
+    <label><input type="radio" name="q4" value="متوسطة"> متوسطة</label><br>
+    <label><input type="radio" name="q4" value="جيدة"> جيدة</label><br>
+    <label><input type="radio" name="q4" value="ممتازة"> ممتازة</label><br><br>
+
+    <label>٥- هل تنصح الآخرين باستخدام هذه الخدمة؟</label><br>
+    <label><input type="radio" name="q5" value="نعم"> نعم</label><br>
+    <label><input type="radio" name="q5" value="لا"> لا</label><br>
+    <label><input type="radio" name="q5" value="لست متأكداً"> لست متأكداً</label><br><br>
+
+    <label>٦- ما الذي يمكن تحسينه في هذه الخدمة؟</label><br>
+    <textarea name="q6" rows="4" style="width:100%;padding:10px;border-radius:6px;"></textarea><br><br>
+
+    <button type="submit" style="background:#006c35;color:white;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;">إرسال الاستبيان</button>
+  </form>
+  <div id="thankYouMessage" style="display:none; margin-top:20px; color:#004d24; font-weight:bold;">
+    ✅ شكرًا لمشاركتك! تم تسجيل ملاحظاتك بنجاح.
+  </div>
+</div>
+
+<!-- 🔧 JS لإرسال الاستبيان -->
+<script>
+  function submitSurvey(e) {
+    e.preventDefault();
+    const formData = new FormData(document.getElementById("feedbackForm"));
+    const responses = {};
+    for (let [key, value] of formData.entries()) {
+      responses[key] = value;
+    }
+    localStorage.setItem("userSurvey_assistant", JSON.stringify(responses));
+    document.getElementById("feedbackForm").style.display = "none";
+    document.getElementById("thankYouMessage").style.display = "block";
+  }
+</script>
+<!-- نهاية الإضافة -->
+
+</body>
+</html>
